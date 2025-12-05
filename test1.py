@@ -8,6 +8,7 @@ def main(page : ft.Page):
     page.theme_mode = ft.ThemeMode.LIGHT
     theme_status= ft.Text(value= 'Светлая')
     greeting_history=[]
+    greeting_history = greeting_history[-5:]
     history_text=ft.Text(value ='История приветствий :')
     fav_title=ft.Text(value='Добавить в избранное:')
     fav_list=[]
@@ -31,6 +32,8 @@ def main(page : ft.Page):
             
 
             greeting_history.append(f' {timestamp} - {name}')
+            greeting_history[:] = greeting_history[-5:]
+
             print(greeting_history)
             history_text.value='История приветсвий : \n' + '\n'.join(greeting_history)
               
@@ -80,7 +83,6 @@ def main(page : ft.Page):
     view_greeting_text=ft.Row([greeting_text],alignment=ft.MainAxisAlignment.CENTER)
     page.add(view_greeting_text, ft.Row([name_input, button_elevated, clear_button]), history_text,(
     ft.Row([fav_title, button_fav], alignment=ft.MainAxisAlignment.END)))
-    # page.add(ft.Row([fav_name,button_fav], alignment=ft.MainAxisAlignment.SPACE_EVENLY))
     # page.add(ft.Row([button_icon_sun,button_name ,theme_status]))
 
 ft.app(target=main)
